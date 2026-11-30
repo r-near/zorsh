@@ -1,5 +1,6 @@
 import {
   Arbitrary,
+  Codegen,
   Context,
   Effect,
   Option,
@@ -382,16 +383,15 @@ describe("schema", () => {
   })
 
   it("generates code that rebuilds it", () => {
-    const document = SchemaRepresentation.toCodeDocument(
-      SchemaRepresentation.toMultiDocument(Schema.toRepresentation(Borsh.withBytes(Schema.String))),
+    const document = SchemaRepresentation.toRepresentation(Borsh.withBytes(Schema.String).ast)
+    const module = new Codegen.Module()
+    module.addSchemas({ WithBytes: document.representation }, { references: document.references })
+    const source = module.print()
+    expect(source).toContain('import { Borsh } from "@zorsh/effect"')
+    expect(source).toContain(
+      "export type WithBytes = { readonly value: string; readonly bytes: Uint8Array }",
     )
-    const [code] = document.codes
-    expect(code?.runtime).toMatch(/^Borsh\.withBytes\(Schema\.String\)/)
-    expect(code?.Type).toBe("{ readonly value: string; readonly bytes: Uint8Array }")
-    expect(document.artifacts).toContainEqual({
-      _tag: "Import",
-      importDeclaration: 'import { Borsh } from "@zorsh/effect"',
-    })
+    expect(source).toMatch(/export const WithBytes = Borsh\.withBytes\(Schema\.String\)/)
   })
 })
 
