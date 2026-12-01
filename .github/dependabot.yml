@@ -13,3 +13,8 @@ updates:
       dev-dependencies:
         patterns:
           - "*"
+    ignore:
+      # vite-plus bundles an exact vitest version and refuses to start when
+      # @vitest/coverage-v8 differs from it. Bump these together with vite-plus.
+      - dependency-name: "vitest"
+      - dependency-name: "@vitest/*"
