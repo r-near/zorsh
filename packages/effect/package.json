@@ -47,7 +47,7 @@
     "prepublishOnly": "vp pack"
   },
   "devDependencies": {
-    "effect": "4.1.6"
+    "effect": "4.1.7"
   },
   "peerDependencies": {
     "effect": "^4.0.5"
