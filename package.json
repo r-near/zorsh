@@ -15,15 +15,15 @@
     "test-package": "vp run build && vp -C packages/zorsh pm pack -- --pack-destination ../../.artifacts && vp -C packages/effect pm pack -- --pack-destination ../../.artifacts && vp test run packages/zorsh/test/package.test.ts packages/effect/test/package.test.ts --coverage.enabled=false"
   },
   "devDependencies": {
-    "@changesets/cli": "3.1.0",
-    "@effect/tsgo": "0.76.0",
-    "@types/node": "26.6.11",
+    "@changesets/cli": "3.2.0",
+    "@effect/tsgo": "0.77.1",
+    "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
     "effect": "4.2.1",
     "fast-check": "4.11.0",
     "typescript": "7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
-    "vite-plus": "1.9.0",
+    "vite-plus": "1.10.0",
     "vitest": "5.1.2"
   },
   "packageManager": "pnpm@10.33.0"
